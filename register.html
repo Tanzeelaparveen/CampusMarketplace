@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="register">
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <div class="auth-wrapper">
+      <div class="auth-card auth-wide">
+        <div class="auth-header">
+          <span class="badge badge-primary" style="margin-bottom:8px;">Student Verification</span>
+          <h1>Create Student Account</h1>
+          <p>Register using your college email and complete simulated OTP verification.</p>
+        </div>
+
+        <div id="registerMessage"></div>
+
+        <!-- Step 1: Registration Form -->
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regFullName">Full Name *</label>
+              <input type="text" class="form-control" id="regFullName" required placeholder="e.g., Rohan Deshmukh">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regEmail">College Email Address *</label>
+              <input type="email" class="form-control" id="regEmail" required placeholder="rohan@college.edu.in">
+              <div class="form-hint">Use a valid college/university email (e.g., .edu, .edu.in, .ac.in).</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regStudentId">Student ID *</label>
+              <input type="text" class="form-control" id="regStudentId" required placeholder="e.g., CS2024089">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regPhone">Phone Number *</label>
+              <input type="tel" class="form-control" id="regPhone" required placeholder="10-digit mobile number">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="regDepartment">Department *</label>
+              <select class="form-control" id="regDepartment" required>
+                <option value="">Select Department...</option>
+                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                <option value="Information Technology">Information Technology</option>
+                <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+                <option value="Electrical Engineering">Electrical Engineering</option>
+                <option value="Biotechnology">Biotechnology</option>
+                <option value="Management / BBA / MBA">Management / BBA / MBA</option>
+                <option value="Science & Humanities">Science &amp; Humanities</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regYear">Year of Study *</label>
+              <select class="form-control" id="regYear" required>
+                <option value="">Select Year...</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+                <option value="Postgraduate">Postgraduate</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regPassword">Password *</label>
+            <div class="input-with-toggle">
+              <input type="password" class="form-control" id="regPassword" required placeholder="Create a strong password">
+              <button type="button" class="toggle-pw-btn" data-toggle-pw="regPassword">Show</button>
+            </div>
+            <ul class="pw-checklist" id="regPwChecklist"></ul>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regConfirmPassword">Confirm Password *</label>
+            <div class="input-with-toggle">
+              <input type="password" class="form-control" id="regConfirmPassword" required placeholder="Re-enter your password">
+              <button type="button" class="toggle-pw-btn" data-toggle-pw="regConfirmPassword">Show</button>
+            </div>
+            <div id="regMatchHint" class="form-hint"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Proceed to College Email OTP Verification →</button>
+        </form>
+
+        <!-- Step 2: Simulated OTP Verification Interface -->
+        <div id="otpVerificationSection" class="hidden">
+          <div class="otp-banner">
+            <div style="font-size:0.9rem;font-weight:700;">College Email OTP Simulation</div>
+            <p class="text-secondary" style="font-size:0.84rem;margin-top:4px;">
+              A 6-digit demonstration OTP has been generated for <strong id="otpTargetEmail"></strong>:
+            </p>
+            <div class="otp-code-display" id="otpDemoDisplay">000000</div>
+            <div class="form-hint" style="margin-top:8px;">(Frontend simulation — no real email is sent)</div>
+          </div>
+
+          <form id="otpForm">
+            <div class="form-group">
+              <label class="form-label" for="regOtpInput">Enter 6-Digit Verification OTP *</label>
+              <input type="text" class="form-control" id="regOtpInput" maxlength="6" required placeholder="Enter the 6-digit OTP shown above" style="text-align:center;font-size:1.15rem;letter-spacing:0.2em;font-family:var(--font-mono);">
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="otpBackBtn">← Edit Details</button>
+              <button type="button" class="btn btn-outline-primary" id="otpResendBtn">Resend OTP</button>
+              <button type="submit" class="btn btn-success" style="flex:1;">Verify OTP &amp; Complete Registration</button>
+            </div>
+          </form>
+        </div>
+
+        <div style="text-align:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--border-color);font-size:0.9rem;">
+          <p class="text-secondary">
+            Already registered?
+            <a href="login.html" class="text-primary-brand" style="font-weight:700;">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/register.js"></script>
+</body>
+</html>

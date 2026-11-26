@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Account Settings — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="profile">
+  <div id="siteHeader"></div>
+
+  <main class="main-content" id="profileMain">
+    <section class="page-banner">
+      <div class="container">
+        <h1 class="section-title">Student Profile &amp; Account Settings</h1>
+        <p class="section-subtitle">Manage your personal details, department, profile picture, and strong password.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="dashboard-split">
+        <!-- Edit Profile Details -->
+        <div class="card">
+          <div class="card-body">
+            <h3 style="margin-bottom:16px;">Personal &amp; Academic Details</h3>
+            <div id="profileDetailsMsg"></div>
+            <form id="profileDetailsForm" novalidate>
+              <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
+                <div class="avatar-circle" id="profAvatarPreview" style="width:72px;height:72px;font-size:1.5rem;"></div>
+                <div>
+                  <label class="btn btn-outline-primary btn-sm" for="profAvatarInput">Upload Profile Photo</label>
+                  <input type="file" id="profAvatarInput" accept="image/*" class="sr-only">
+                  <button type="button" class="btn btn-ghost btn-sm text-danger" id="profRemoveAvatarBtn">Reset</button>
+                  <div class="form-hint">Stored locally in your browser.</div>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profName">Full Name *</label>
+                  <input type="text" class="form-control" id="profName" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profEmail">College Email (Verified)</label>
+                  <input type="email" class="form-control" id="profEmail" disabled>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profStudentId">Student ID</label>
+                  <input type="text" class="form-control" id="profStudentId" disabled>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profPhone">Phone Number *</label>
+                  <input type="tel" class="form-control" id="profPhone" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profDept">Department *</label>
+                  <select class="form-control" id="profDept" required>
+                    <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Biotechnology">Biotechnology</option>
+                    <option value="Management / BBA / MBA">Management / BBA / MBA</option>
+                    <option value="Science & Humanities">Science &amp; Humanities</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profYear">Year of Study *</label>
+                  <select class="form-control" id="profYear" required>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Change Password (Strong Criteria) -->
+        <div class="card">
+          <div class="card-body">
+            <h3 style="margin-bottom:16px;">Change Password</h3>
+            <div id="profilePwMsg"></div>
+            <form id="profilePwForm" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="profCurrPw">Current Password *</label>
+                <div class="input-with-toggle">
+                  <input type="password" class="form-control" id="profCurrPw" required placeholder="Enter current password">
+                  <button type="button" class="toggle-pw-btn" data-toggle-pw="profCurrPw">Show</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profNewPw">New Password *</label>
+                <div class="input-with-toggle">
+                  <input type="password" class="form-control" id="profNewPw" required placeholder="Create new strong password">
+                  <button type="button" class="toggle-pw-btn" data-toggle-pw="profNewPw">Show</button>
+                </div>
+                <ul class="pw-checklist" id="profPwChecklist"></ul>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="profConfirmPw">Confirm New Password *</label>
+                <div class="input-with-toggle">
+                  <input type="password" class="form-control" id="profConfirmPw" required placeholder="Re-enter new password">
+                  <button type="button" class="toggle-pw-btn" data-toggle-pw="profConfirmPw">Show</button>
+                </div>
+                <div id="profMatchHint" class="form-hint"></div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">Update Password</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/profile.js"></script>
+</body>
+</html>

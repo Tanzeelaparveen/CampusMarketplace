@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell a Product — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="sell">
+  <div id="siteHeader"></div>
+
+  <main class="main-content" id="sellMain">
+    <section class="page-banner">
+      <div class="container">
+        <span class="badge badge-primary" style="margin-bottom:6px;">Seller Studio &amp; AI Verification</span>
+        <h1 class="section-title" id="sellPageHeading">List a Product for Sale</h1>
+        <p class="section-subtitle">Upload at least 3 product photos, get simulated AI suggestions &amp; ₹ price guidance, and publish instantly upon verification.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="sell-layout">
+        <!-- Left: Listing Form -->
+        <div class="card">
+          <div class="card-body">
+            <div id="sellFormMsg"></div>
+            <form id="sellForm" novalidate>
+              <input type="hidden" id="sellEditId" value="">
+
+              <div class="form-group">
+                <label class="form-label" for="sellTitle">Product Name *</label>
+                <input type="text" class="form-control" id="sellTitle" required placeholder="e.g., Casio fx-991ES Plus Scientific Calculator">
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="sellCategory">Category *</label>
+                  <select class="form-control" id="sellCategory" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="sellCondition">Condition *</label>
+                  <select class="form-control" id="sellCondition" required>
+                    <option value="Brand New">Brand New</option>
+                    <option value="Like New" selected>Like New</option>
+                    <option value="Good">Good</option>
+                    <option value="Fair">Fair</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="sellPrice">Selling Price (₹ Indian Rupees) *</label>
+                <input type="number" class="form-control" id="sellPrice" required min="1" placeholder="e.g., 750">
+                <div class="form-hint">Enter amount in ₹ INR only (e.g. ₹750).</div>
+              </div>
+
+              <div class="form-group">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+                  <label class="form-label" for="sellDescription" style="margin:0;">Product Description *</label>
+                  <button type="button" class="btn btn-outline-primary btn-sm" id="sellAiSuggestBtn">✨ Get Simulated AI Suggestions</button>
+                </div>
+                <textarea class="form-control" id="sellDescription" rows="4" required placeholder="Describe age, condition, included accessories, and why you're selling..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Product Images (Minimum 3 Images Required) * <span class="badge badge-neutral" id="sellImgCountBadge">0 / 3+ uploaded</span></label>
+                <label class="upload-dropzone" for="sellImagesInput" style="display:block;">
+                  <div style="font-size:1.6rem;">📸</div>
+                  <strong style="display:block;margin-top:4px;">Click to Upload Product Photos</strong>
+                  <span class="text-muted" style="font-size:0.82rem;">Select 3 or more images (JPG, PNG, SVG, WebP). Saved persistently in LocalStorage.</span>
+                  <input type="file" id="sellImagesInput" accept="image/*" multiple class="sr-only">
+                </label>
+                <div class="image-preview-grid" id="sellImagePreviews"></div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <button type="submit" class="btn btn-primary btn-lg" id="sellSubmitBtn" style="flex:1;">Run AI Verification &amp; Publish</button>
+                <button type="button" class="btn btn-secondary btn-lg hidden" id="sellCancelEditBtn">Cancel Edit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right: Simulated AI Suggestions & Verification Report -->
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div class="card">
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3>🤖 Simulated AI Assistant</h3>
+                <span class="badge badge-primary">Frontend Sim</span>
+              </div>
+              <p class="text-secondary" style="font-size:0.86rem;">
+                Click <strong>Get Simulated AI Suggestions</strong> after typing a product name to receive category, description, and Indian Rupee (₹) pricing guidance.
+              </p>
+              <div id="aiSuggestionBox" style="margin-top:14px;">
+                <div class="alert alert-info" style="margin-bottom:0;">
+                  <span>💡</span>
+                  <div>No suggestions generated yet. Enter a product title and click the AI Suggestions button.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3>🛡️ AI Verification Result</h3>
+                <span class="badge badge-neutral">FR7 Check</span>
+              </div>
+              <div id="aiVerificationBox">
+                <p class="text-muted" style="font-size:0.88rem;">
+                  Submit your listing to run simulated AI completeness, image, safety, and price checks. Verified items appear immediately in the marketplace below.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- My Listings Management (FR3) -->
+      <section class="page-section" style="padding-bottom:18px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">My Listings</h2>
+            <p class="section-subtitle">Edit, delete, or check verification status of your posted items</p>
+          </div>
+        </div>
+        <div id="myListingsContainer"></div>
+      </section>
+
+      <!-- Live Marketplace Feed (NFR7 Instant Verification Update Without Page Reload) -->
+      <section class="page-section" style="padding-top:10px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Live Campus Marketplace Feed</h2>
+            <p class="section-subtitle">Approved listings appear here immediately after AI verification without reloading</p>
+          </div>
+          <a href="marketplace.html" class="btn btn-outline-primary btn-sm">Open Full Marketplace →</a>
+        </div>
+        <div class="products-grid" id="sellLiveMarketplaceGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/sell.js"></script>
+</body>
+</html>

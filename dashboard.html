@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="dashboard">
+  <div id="siteHeader"></div>
+
+  <main class="main-content" id="dashboardMain">
+    <div class="container">
+      <!-- Personalized Hero Banner -->
+      <section class="dashboard-hero" id="dashHero"></section>
+
+      <!-- KPI Summary -->
+      <section class="kpi-grid" id="dashKpis"></section>
+
+      <!-- Profile + Notifications & Messages -->
+      <section class="dashboard-split">
+        <div class="card">
+          <div class="card-body" id="dashProfileCard"></div>
+        </div>
+        <div class="card">
+          <div class="card-body" id="dashActivityCard"></div>
+        </div>
+      </section>
+
+      <!-- My Listings & My Orders Preview -->
+      <section class="dashboard-split">
+        <div class="card">
+          <div class="card-body" id="dashListingsPreview"></div>
+        </div>
+        <div class="card">
+          <div class="card-body" id="dashOrdersPreview"></div>
+        </div>
+      </section>
+
+      <!-- My Wishlist Preview -->
+      <section class="page-section" style="padding:10px 0 28px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">My Wishlist</h2>
+            <p class="section-subtitle">Saved items in your personal wishlist</p>
+          </div>
+          <a href="wishlist.html" class="btn btn-outline-primary btn-sm">Manage Wishlist →</a>
+        </div>
+        <div class="products-grid" id="dashWishlistGrid"></div>
+      </section>
+
+      <!-- Recently Viewed -->
+      <section class="page-section" style="padding:10px 0 28px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recently Viewed Products</h2>
+            <p class="section-subtitle">Listings you recently inspected</p>
+          </div>
+        </div>
+        <div class="products-grid" id="dashRecentGrid"></div>
+      </section>
+
+      <!-- Recommended Products -->
+      <section class="page-section" style="padding:10px 0 20px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recommended for You</h2>
+            <p class="section-subtitle">Verified campus listings selected for your interests</p>
+          </div>
+          <a href="marketplace.html" class="btn btn-secondary btn-sm">Browse All →</a>
+        </div>
+        <div class="products-grid" id="dashRecommendedGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

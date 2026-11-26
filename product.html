@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="product">
+  <div id="siteHeader"></div>
+
+  <main class="main-content" id="productMain">
+    <div class="container" style="padding-top:28px;">
+      <div style="margin-bottom:18px;">
+        <a href="marketplace.html" class="btn btn-ghost btn-sm">← Back to Marketplace</a>
+      </div>
+      <div id="productDetailContainer"></div>
+
+      <section class="page-section" style="padding-bottom:10px;">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Similar Campus Listings</h2>
+            <p class="section-subtitle">Other verified items you may like</p>
+          </div>
+        </div>
+        <div class="products-grid" id="relatedProductsGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/product.js"></script>
+</body>
+</html>

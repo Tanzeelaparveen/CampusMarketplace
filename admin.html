@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Moderation Dashboard — Campus Marketplace</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-theme">
+  <div class="admin-shell" id="adminShell">
+    <aside class="admin-sidebar">
+      <div>
+        <div class="admin-brand">
+          <div class="admin-brand-mark">A</div>
+          <div>
+            <strong style="font-size:0.98rem;display:block;">Admin Portal</strong>
+            <span style="font-size:0.72rem;color:#fda4af;text-transform:uppercase;letter-spacing:0.05em;">Campus Moderation</span>
+          </div>
+        </div>
+
+        <nav class="admin-nav" id="adminNav">
+          <button type="button" class="admin-nav-btn active" data-admin-tab="overview">
+            <span>📊 Overview</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-admin-tab="reports">
+            <span>🚩 Reported Products</span>
+            <span class="badge badge-danger" id="navReportsCount">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-admin-tab="users">
+            <span>👥 User Management</span>
+            <span class="badge badge-neutral" id="navUsersCount">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-admin-tab="products">
+            <span>📦 Product Moderation</span>
+            <span class="badge badge-warning" id="navPendingCount">0</span>
+          </button>
+          <button type="button" class="admin-nav-btn" data-admin-tab="returns">
+            <span>↩️ Returns &amp; Refunds</span>
+          </button>
+        </nav>
+      </div>
+
+      <div style="padding-top:16px;border-top:1px solid #1e293b;">
+        <div style="font-size:0.78rem;color:#94a3b8;margin-bottom:10px;">
+          Signed in as <strong style="color:#fff;">admin</strong>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm btn-block" id="adminLogoutBtn">Admin Logout</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="admin-portal-badge" style="background:rgba(225,29,72,0.1);color:#be123c;border-color:#fecdd3;">Platform Safety &amp; Governance</span>
+          <h1 style="font-size:1.3rem;font-weight:800;margin-top:4px;" id="adminSectionTitle">Admin Overview</h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <a href="index.html" class="btn btn-secondary btn-sm">View Public Site</a>
+          <button type="button" class="btn btn-outline-primary btn-sm" id="adminRefreshBtn">↻ Refresh Data</button>
+        </div>
+      </header>
+
+      <main class="admin-content" id="adminContentArea"></main>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/pages/admin.js"></script>
+</body>
+</html>

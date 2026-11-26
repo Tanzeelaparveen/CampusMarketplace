@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Marketplace — Student Buy &amp; Sell Platform</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="home">
+  <div id="siteHeader"></div>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge" id="heroWelcomeBadge">
+            🎓 Welcome to Campus Marketplace
+          </div>
+          <h1 class="hero-title" id="heroTitle">Buy &amp; Sell Campus Essentials Safely with Fellow Students</h1>
+          <p class="hero-desc" id="heroDesc">
+            Discover verified textbooks, scientific calculators, electronics, lab gear, and hostel furniture at student-friendly Indian Rupee (₹) prices right inside your campus.
+          </p>
+
+          <form class="hero-search-bar" id="heroSearchForm">
+            <input type="text" id="heroSearchInput" placeholder="Search for textbooks, Casio calculator, headphones..." aria-label="Search campus products">
+            <button type="button" class="btn btn-ghost btn-sm" id="heroVoiceBtn" title="Voice Search">🎙️</button>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="hero-ctas" id="heroCtas">
+            <a href="marketplace.html" class="btn btn-lg" style="background:#fff;color:var(--primary);font-weight:700;">Browse Marketplace</a>
+            <button type="button" class="btn btn-lg" id="heroSellBtn" style="background:rgba(255,255,255,0.16);color:#fff;border:1px solid rgba(255,255,255,0.35);">Sell an Item</button>
+          </div>
+        </div>
+
+        <div class="hero-stats-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:1.05rem;">Safe Campus Exchange</strong>
+            <span class="badge" style="background:rgba(16,185,129,0.22);color:#a7f3d0;">₹ INR Only</span>
+          </div>
+          <img src="assets/images/hero-campus.jpg" alt="Students on University Campus" class="hero-campus-photo">
+          <p style="font-size:0.86rem;color:rgba(255,255,255,0.85);margin-top:6px;">
+            College email OTP verification, simulated AI listing checks, campus pickup points, and simulated UPI checkout.
+          </p>
+          <div class="hero-stats-grid" id="heroStatsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse Categories -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Browse Categories</h2>
+            <p class="section-subtitle">Explore verified listings across 8 campus categories</p>
+          </div>
+          <a href="marketplace.html" class="btn btn-outline-primary btn-sm">View All Products →</a>
+        </div>
+        <div class="categories-grid" id="homeCategoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="page-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Campus Deals</h2>
+            <p class="section-subtitle">Popular verified items priced in Indian Rupees (₹)</p>
+          </div>
+          <a href="marketplace.html" class="btn btn-secondary btn-sm">Explore More</a>
+        </div>
+        <div class="products-grid" id="featuredProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Added Products -->
+    <section class="page-section" style="padding-top:10px;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recently Added Listings</h2>
+            <p class="section-subtitle">Freshly verified products from students on campus</p>
+          </div>
+          <a href="marketplace.html?sort=newest" class="btn btn-secondary btn-sm">See All Recent</a>
+        </div>
+        <div class="products-grid" id="recentProductsGrid"></div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="page-section" style="background:var(--bg-surface);border-top:1px solid var(--border-color);border-bottom:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">How Campus Marketplace Works</h2>
+            <p class="section-subtitle">Four simple steps for secure peer-to-peer campus trading</p>
+          </div>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Verify College Email</h3>
+            <p class="text-secondary" style="font-size:0.9rem;margin-top:6px;">Register with your college email and simulated OTP verification to unlock buying, selling, and chat.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>AI-Assisted Listing</h3>
+            <p class="text-secondary" style="font-size:0.9rem;margin-top:6px;">Upload at least 3 photos, get simulated AI category &amp; ₹ price suggestions, and publish instantly upon verification.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Chat &amp; Campus Pickup</h3>
+            <p class="text-secondary" style="font-size:0.9rem;margin-top:6px;">Message or simulate a call with the seller and select a safe campus pickup hub on the interactive map.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Simulated UPI &amp; Tracking</h3>
+            <p class="text-secondary" style="font-size:0.9rem;margin-top:6px;">Complete simulated UPI checkout, track 5-stage order progress, or request returns and refunds anytime.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ai-sim.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>
